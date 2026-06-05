@@ -1,0 +1,349 @@
+.explore-page {
+  padding: var(--space-6) var(--space-8);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.explore-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.explore-title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.explore-campus {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.explore-campus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(52,211,153,0.1);
+  color: var(--color-success);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+/* Filters */
+.explore-filters {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.explore-filters::-webkit-scrollbar { display: none; }
+
+/* Grid */
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-6);
+}
+
+/* Listing Card */
+.listing-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 200ms var(--ease-smooth);
+}
+
+.listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-border-hover);
+}
+
+.listing-card-image {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: var(--color-bg-tertiary);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+}
+
+.listing-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms var(--ease-smooth);
+}
+
+.listing-card:hover .listing-card-image img {
+  transform: scale(1.03);
+}
+
+.listing-card-condition {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.condition-new { background: rgba(52,211,153,0.2); color: var(--color-condition-new); }
+.condition-like-new { background: rgba(96,165,250,0.2); color: var(--color-condition-like-new); }
+.condition-good { background: rgba(251,191,36,0.2); color: var(--color-condition-good); }
+.condition-fair { background: rgba(156,163,175,0.2); color: var(--color-condition-fair); }
+
+.listing-card-sold {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.1em;
+}
+
+.listing-card-body {
+  padding: var(--space-4);
+}
+
+.listing-card-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listing-card-price {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-accent-start);
+  margin-bottom: var(--space-3);
+}
+
+.listing-card-seller {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.listing-card-seller-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* Empty state */
+.explore-empty {
+  text-align: center;
+  padding: var(--space-16) var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.explore-empty-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-6);
+  color: var(--color-text-tertiary);
+}
+
+.explore-empty h3 {
+  font-size: var(--text-lg);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.explore-empty p {
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-6);
+}
+
+/* Skeleton */
+.listing-skeleton .listing-card-image { background: var(--color-bg-tertiary); }
+.listing-skeleton .listing-card-title,
+.listing-skeleton .listing-card-price {
+  height: 14px;
+  border-radius: var(--radius-sm);
+}
+
+/* Listing Detail Modal */
+.listing-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.listing-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+}
+
+.listing-modal-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--color-bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-3xl);
+}
+
+.listing-modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.listing-modal-body {
+  padding: var(--space-8);
+}
+
+.listing-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.listing-modal-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.listing-modal-price {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--color-accent-start);
+}
+
+.listing-modal-badges {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.listing-modal-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-8);
+}
+
+.listing-modal-seller {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-6);
+}
+
+.listing-modal-seller-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+}
+
+.listing-modal-seller-info {
+  flex: 1;
+}
+
+.listing-modal-seller-name {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.listing-modal-seller-verified {
+  font-size: var(--text-xs);
+  color: var(--color-success);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.listing-modal-time {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .explore-page {
+    padding: var(--space-4);
+  }
+  .listings-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+  .listing-modal {
+    max-width: unset;
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+    align-self: flex-end;
+    max-height: 85vh;
+  }
+  .listing-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+}

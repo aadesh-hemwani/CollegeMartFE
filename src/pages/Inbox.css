@@ -1,0 +1,214 @@
+.inbox-page {
+  display: flex;
+  height: 100vh;
+}
+
+/* Conversation List */
+.inbox-list {
+  width: 340px;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-secondary);
+}
+
+.inbox-list-header {
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inbox-list-header h1 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.inbox-list-items {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.inbox-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  cursor: pointer;
+  transition: background 150ms;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inbox-item:hover { background: var(--color-bg-hover); }
+.inbox-item-active { background: var(--color-bg-tertiary); }
+
+.inbox-item-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.inbox-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.inbox-item-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.inbox-item-preview {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inbox-item-time {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+/* Chat Area */
+.inbox-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-primary);
+}
+
+.inbox-chat-header {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--color-bg-secondary);
+}
+
+.inbox-chat-listing {
+  flex: 1;
+}
+
+.inbox-chat-listing-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.inbox-chat-listing-price {
+  font-size: var(--text-xs);
+  color: var(--color-accent-start);
+  font-weight: 600;
+}
+
+.inbox-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chat-bubble {
+  max-width: 70%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  position: relative;
+}
+
+.chat-bubble-sent {
+  align-self: flex-end;
+  background: var(--gradient-accent);
+  color: #fff;
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.chat-bubble-received {
+  align-self: flex-start;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.chat-bubble-time {
+  font-size: 10px;
+  color: rgba(255,255,255,0.6);
+  margin-top: var(--space-1);
+  text-align: right;
+}
+
+.chat-bubble-received .chat-bubble-time {
+  color: var(--color-text-tertiary);
+}
+
+.inbox-input {
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  gap: var(--space-3);
+  background: var(--color-bg-secondary);
+}
+
+.inbox-input input {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+}
+
+.inbox-input input:focus {
+  outline: none;
+  border-color: var(--color-accent-start);
+}
+
+/* Empty state */
+.inbox-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  gap: var(--space-4);
+}
+
+.inbox-empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+}
+
+/* Back button (hidden on desktop) */
+.inbox-back-btn {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .inbox-list { width: 100%; }
+  .inbox-chat { display: none; }
+  .inbox-page.chat-open .inbox-list { display: none; }
+  .inbox-page.chat-open .inbox-chat { display: flex; }
+  .inbox-back-btn { display: inline-flex; }
+}
+
